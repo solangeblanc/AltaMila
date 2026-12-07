@@ -53,7 +53,9 @@ class CartStore {
   save() {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(this.state));
-    } catch {}
+    } catch {
+      // Ignorar si localStorage no está disponible
+    }
     this.emit();
   }
 
@@ -214,8 +216,8 @@ function injectCartUI() {
       <span id="cart-badge" class="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-carbon px-1.5 text-[11px] font-black text-lima">0</span>
     `;
     const menuBtn = document.getElementById('menu-btn');
-    if (menuBtn) {
-      headerContainer.insertBefore(btn, menuBtn);
+    if (menuBtn && menuBtn.parentNode) {
+      menuBtn.parentNode.insertBefore(btn, menuBtn);
     } else {
       headerContainer.appendChild(btn);
     }
