@@ -53,9 +53,7 @@ class CartStore {
   save() {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(this.state));
-    } catch {
-      // Ignorar si localStorage no está disponible
-    }
+    } catch {}
     this.emit();
   }
 
@@ -203,7 +201,7 @@ function enhanceCardImages() {
 }
 
 function injectCartUI() {
-  const headerContainer = document.querySelector('header > div');
+  const headerContainer = document.querySelector('header > div') || document.querySelector('header');
   if (headerContainer && !document.getElementById('open-cart-btn')) {
     const btn = document.createElement('button');
     btn.id = 'open-cart-btn';
