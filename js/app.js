@@ -1,4 +1,4 @@
-const STORAGE_KEY = 'maconesas_cart_v2';
+﻿const STORAGE_KEY = 'maconesas_cart_v2';
 
 const DELIVERY_CHANNELS = {
   pedidosya: {
@@ -53,9 +53,7 @@ class CartStore {
   save() {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(this.state));
-    } catch {
-      // Ignorar si localStorage no está disponible
-    }
+    } catch {}
     this.emit();
   }
 
@@ -183,7 +181,6 @@ function enhanceCardImages() {
     const img = card.querySelector('img');
     if (!img) return;
     const src = img.getAttribute('src') || '';
-    // Evitar logos en el efecto hover de platos
     if (src.includes('AltaMila') || src.includes('pedidosya') || src.includes('logorapi') || src.includes('BANNER-v2')) {
       return;
     }
@@ -213,7 +210,7 @@ function injectCartUI() {
       'relative inline-flex items-center gap-2 rounded-xl bg-lima px-3.5 py-2.5 text-xs font-black tracking-wider text-carbon uppercase transition hover:bg-white';
     btn.innerHTML = `
       <span id="cart-channel-pill" class="rounded bg-carbon/15 px-1.5 py-0.5 text-[10px] font-black">PedidosYa</span>
-      <span>Pedido</span>
+      <span>Carrito</span>
       <span id="cart-badge" class="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-carbon px-1.5 text-[11px] font-black text-lima">0</span>
     `;
     const menuBtn = document.getElementById('menu-btn');
@@ -234,15 +231,14 @@ function injectCartUI() {
       <div class="fixed top-0 right-0 flex h-full w-full max-w-md flex-col border-l border-white/15 bg-panel text-zinc-100 shadow-2xl">
         <div class="flex items-center justify-between border-b border-white/10 px-5 py-4">
           <div>
-            <h2 class="text-lg font-black text-white uppercase">Tu Pedido</h2>
+            <h2 class="text-lg font-black text-white uppercase">Tu Carrito</h2>
             <p class="text-xs text-zinc-400">Cargá tus ítems para enviarlo por Rappi o PedidosYa</p>
           </div>
-          <button id="close-cart-btn" type="button" aria-label="Cerrar pedido" class="rounded-lg border border-white/15 px-3 py-1.5 text-xs font-bold text-zinc-200 hover:border-lima hover:text-lima">
+          <button id="close-cart-btn" type="button" aria-label="Cerrar carrito" class="rounded-lg border border-white/15 px-3 py-1.5 text-xs font-bold text-zinc-200 hover:border-lima hover:text-lima">
             Cerrar ✕
           </button>
         </div>
 
-        <!-- SELECTOR DE APP (RAPPI / PEDIDOSYA) -->
         <div class="border-b border-white/10 bg-carbon/70 px-5 py-3">
           <p class="mb-2 text-[11px] font-bold tracking-wider text-zinc-400 uppercase">Cargar / enviar pedido en:</p>
           <div class="grid grid-cols-2 gap-2">
@@ -344,7 +340,7 @@ function injectCartUI() {
           <div class="mt-6 flex items-center justify-between border-t border-white/10 pt-4">
             <span id="detail-price" class="text-xl font-black text-lima"></span>
             <button id="detail-add-btn" type="button" class="rounded-xl bg-lima px-5 py-2.5 text-xs font-black tracking-wider text-carbon uppercase hover:bg-white">
-              Agregar al pedido
+              Agregar al carrito
             </button>
           </div>
         </div>
@@ -451,6 +447,7 @@ function bindCartEvents() {
   document.querySelectorAll('article').forEach((card, idx) => {
     const titleEl = card.querySelector('h2, h3');
     if (!titleEl) return;
+    if (card.querySelector('.add-to-cart-btn')) return;
 
     const priceMatch = Array.from(card.querySelectorAll('span')).find((s) => /\$\s*[\d.]+/.test(s.textContent));
     const price = priceMatch ? parsePrice(priceMatch.textContent) : 13500;
@@ -460,20 +457,27 @@ function bindCartEvents() {
     const cat = card.querySelector('p[class*="tracking-widest"]')?.textContent.trim() || 'Especialidad';
     const id = `${name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${idx}`;
 
-    if (card.querySelector('.add-to-cart-btn')) return;
+    const addBtn = document.createElement('button');
+    addBtn.type = 'button';
+    addBtn.className =
+      'add-to-cart-btn rounded-lg bg-lima px-3.5 py-2 text-xs font-black text-carbon uppercase transition hover:bg-white';
+    addBtn.textContent = 'Agregar al carrito';
+    addBtn.addEventListener('click', () => {
+      cart.addItem({ id, name, price, img });
+    });
 
-    const actionRow = card.querySelector('.border-t');
-    if (actionRow) {
-      const addBtn = document.createElement('button');
-      addBtn.type = 'button';
-      addBtn.className =
-        'add-to-cart-btn rounded-lg bg-lima px-3.5 py-2 text-xs font-black text-carbon uppercase transition hover:bg-white';
-      addBtn.textContent = '+ Agregar';
-      addBtn.addEventListener('click', () => {
-        cart.addItem({ id, name, price, img });
-      });
-      actionRow.appendChild(addBtn);
+    let actionRow = card.querySelector('.border-t');
+    if (!actionRow) {
+      actionRow = document.createElement('div');
+      actionRow.className = 'mt-4 flex items-center justify-between gap-2 border-t border-white/10 pt-4';
+      const priceSpan = document.createElement('span');
+      priceSpan.className = 'text-base font-black text-white';
+      priceSpan.textContent = formatPrice(price);
+      actionRow.appendChild(priceSpan);
+      const targetContainer = card.querySelector('.p-6, .p-5') || card;
+      targetContainer.appendChild(actionRow);
     }
+    actionRow.appendChild(addBtn);
 
     const imgBox = card.querySelector('img')?.parentElement;
     if (imgBox && (location.pathname.endsWith('productos.html') || location.pathname.endsWith('promociones.html'))) {
@@ -492,6 +496,11 @@ function bindCartEvents() {
       appLinkEl.href = channel.url;
       appLinkEl.textContent = `Pedir en ${channel.name}`;
     }
+
+    const deliveryCountEl = document.getElementById('delivery-cart-count');
+    const deliveryTotalEl = document.getElementById('delivery-cart-total');
+    if (deliveryCountEl) deliveryCountEl.textContent = String(totals.count);
+    if (deliveryTotalEl) deliveryTotalEl.textContent = formatPrice(totals.total);
 
     document.querySelectorAll('.channel-btn').forEach((btn) => {
       const active = btn.dataset.channel === state.channel;
@@ -512,7 +521,7 @@ function bindCartEvents() {
       itemsEl.innerHTML = `
         <div class="rounded-xl border border-white/10 bg-carbon p-6 text-center">
           <p class="text-sm font-bold text-white">Todavía no cargaste productos en ${channel.name}</p>
-          <p class="mt-1 text-xs text-zinc-400">Tocá "+ Agregar" en cualquier plato o combo para armar tu pedido.</p>
+          <p class="mt-1 text-xs text-zinc-400">Tocá "Agregar al carrito" en cualquier plato o combo para armar tu pedido.</p>
         </div>
       `;
       return;
