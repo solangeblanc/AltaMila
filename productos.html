@@ -1,0 +1,404 @@
+﻿<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Productos | Maconesasymas</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bordeaux: '#8c4966',
+            bordeauxDark: '#5e2d43',
+            carbon: '#0d0d10',
+            panel: '#17171c',
+            lima: '#a3e635'
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="icon" type="image/png" href="./assets/AltaMila.png" />
+</head>
+<body class="bg-carbon text-zinc-100 antialiased selection:bg-lima selection:text-carbon">
+
+  <!-- HEADER -->
+  <header class="sticky top-0 z-50 border-b border-white/10 bg-carbon/95 backdrop-blur">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3">
+      <a href="index.html" class="flex items-center gap-3 shrink-0">
+        <img
+          src="./assets/AltaMila.png"
+          alt="Logo Maconesasymas"
+          class="h-16 w-auto object-contain sm:h-20"
+        />
+      </a>
+
+      <nav aria-label="Navegación principal" class="hidden lg:block">
+        <ul class="flex items-center gap-6 text-xs font-bold tracking-[0.2em] uppercase">
+          <li><a href="index.html" class="py-2 text-zinc-200 transition hover:text-lima">Inicio</a></li>
+          <li><a href="productos.html" class="rounded bg-bordeaux px-3 py-2 text-white transition hover:bg-bordeauxDark">Productos</a></li>
+          <li><a href="promociones.html" class="py-2 text-zinc-200 transition hover:text-lima">Promociones</a></li>
+          <li><a href="locales.html" class="py-2 text-zinc-200 transition hover:text-lima">Locales</a></li>
+          <li><a href="sobre-nosotros.html" class="py-2 text-zinc-200 transition hover:text-lima">Sobre nosotros</a></li>
+        </ul>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <div class="hidden sm:flex items-center gap-2">
+          <a href="locales.html#delivery" title="Pedir por PedidosYa" class="overflow-hidden rounded-xl border border-white/15 bg-white p-1 transition hover:scale-105">
+            <img src="./assets/pedidosya-imagen.png" alt="PedidosYa" class="h-9 w-20 object-contain" />
+          </a>
+          <a href="locales.html#delivery" title="Pedir por Rappi" class="overflow-hidden rounded-xl border border-white/15 bg-white p-1 transition hover:scale-105">
+            <img src="./assets/logorapi-imagen.jpeg" alt="Rappi" class="h-9 w-20 object-cover" />
+          </a>
+        </div>
+
+        <button
+          id="menu-btn"
+          type="button"
+          aria-label="Abrir menú"
+          aria-expanded="false"
+          class="inline-flex items-center justify-center rounded-lg border border-white/15 bg-panel p-2.5 text-zinc-100 hover:border-lima hover:text-lima lg:hidden"
+        >
+          <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden border-t border-white/10 bg-panel px-4 py-4 lg:hidden">
+      <ul class="flex flex-col gap-3 text-sm font-semibold tracking-wider uppercase">
+        <li><a href="index.html" class="block rounded-lg px-3 py-2 hover:bg-white/5 hover:text-lima">Inicio</a></li>
+        <li><a href="productos.html" class="block rounded-lg bg-bordeaux px-3 py-2 text-white">Productos</a></li>
+        <li><a href="promociones.html" class="block rounded-lg px-3 py-2 hover:bg-white/5 hover:text-lima">Promociones</a></li>
+        <li><a href="locales.html" class="block rounded-lg px-3 py-2 hover:bg-white/5 hover:text-lima">Locales</a></li>
+        <li><a href="sobre-nosotros.html" class="block rounded-lg px-3 py-2 hover:bg-white/5 hover:text-lima">Sobre nosotros</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <!-- ENCABEZADO, FILTROS Y BUSCADOR -->
+    <section class="border-b border-white/10 bg-gradient-to-b from-bordeaux via-bordeauxDark to-carbon py-12">
+      <div class="mx-auto max-w-7xl px-4">
+        <span class="inline-block rounded-full bg-lima px-3 py-1 text-xs font-black tracking-widest text-carbon uppercase">
+          Nuestra Carta Completa
+        </span>
+        <h1 class="mt-3 text-3xl font-black tracking-tight text-white sm:text-5xl">
+          Platos abundantes para comer sin culpa
+        </h1>
+        <p class="mt-3 max-w-2xl text-sm text-zinc-200 sm:text-base">
+          Milanesas XL, pollo, pescado, dobles, huevos, tortillas y sándwiches completos. Filtrá por categoría o buscá por ingrediente.
+        </p>
+
+        <div class="mt-8 flex flex-wrap gap-2" role="tablist" aria-label="Filtrar productos">
+          <button type="button" data-filter="todos" class="filter-btn rounded-xl bg-lima px-4 py-2 text-xs font-black tracking-wider text-carbon uppercase transition">
+            Todos
+          </button>
+          <button type="button" data-filter="milanesas" class="filter-btn rounded-xl border border-white/15 bg-panel px-4 py-2 text-xs font-bold tracking-wider text-zinc-200 uppercase transition hover:border-lima hover:text-lima">
+            Milanesas
+          </button>
+          <button type="button" data-filter="especiales" class="filter-btn rounded-xl border border-white/15 bg-panel px-4 py-2 text-xs font-bold tracking-wider text-zinc-200 uppercase transition hover:border-lima hover:text-lima">
+            Pollo y Pescado
+          </button>
+          <button type="button" data-filter="tortillas" class="filter-btn rounded-xl border border-white/15 bg-panel px-4 py-2 text-xs font-bold tracking-wider text-zinc-200 uppercase transition hover:border-lima hover:text-lima">
+            Tortillas
+          </button>
+          <button type="button" data-filter="sandwiches" class="filter-btn rounded-xl border border-white/15 bg-panel px-4 py-2 text-xs font-bold tracking-wider text-zinc-200 uppercase transition hover:border-lima hover:text-lima">
+            Sándwiches
+          </button>
+        </div>
+
+        <div class="mt-4 max-w-md">
+          <label for="product-search" class="sr-only">Buscar en la carta</label>
+          <input
+            id="product-search"
+            type="search"
+            placeholder="Buscar por plato o ingrediente (ej. cheddar, huevo, pollo)..."
+            class="w-full rounded-xl border border-white/15 bg-panel px-4 py-2.5 text-sm text-white placeholder-zinc-400 focus:border-lima focus:outline-none"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- GRILLA DE PRODUCTOS -->
+    <section class="py-12">
+      <div class="mx-auto max-w-7xl px-4">
+        <div id="productos-grid" class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+
+          <article id="milanesas" data-category="milanesas" class="product-card flex flex-col overflow-hidden rounded-2xl border border-white/15 bg-panel shadow-lg">
+            <div class="relative aspect-[4/3] w-full overflow-hidden bg-black/40">
+              <img src="./assets/milaconchedar.jpg" alt="Milanesa con cheddar" class="h-full w-full object-cover" />
+              <span class="absolute top-3 left-3 rounded-full bg-lima px-3 py-1 text-[11px] font-black text-carbon uppercase">Más pedida</span>
+            </div>
+            <div class="flex flex-1 flex-col justify-between p-6">
+              <div>
+                <p class="text-xs font-bold tracking-widest text-lima uppercase">Milanesas</p>
+                <h2 class="mt-1 text-xl font-bold text-white">Milanesa con Cheddar</h2>
+                <p class="mt-2 text-sm text-zinc-300">
+                  Milanesa XL bañada en salsa cheddar fundida, bien sabrosa y lista para compartir o devorar solo.
+                </p>
+              </div>
+              <div class="mt-6 flex items-center justify-between gap-2 border-t border-white/10 pt-4">
+                <span class="text-lg font-black text-white">$ 14.500</span>
+              </div>
+            </div>
+          </article>
+
+          <article data-category="milanesas" class="product-card flex flex-col overflow-hidden rounded-2xl border border-white/15 bg-panel shadow-lg">
+            <div class="aspect-[4/3] w-full overflow-hidden bg-black/40">
+              <img src="./assets/milaconPapas.jpg" alt="Milanesa clásica con papas fritas y limón" class="h-full w-full object-cover" />
+            </div>
+            <div class="flex flex-1 flex-col justify-between p-6">
+              <div>
+                <p class="text-xs font-bold tracking-widest text-lima uppercase">Milanesas</p>
+                <h2 class="mt-1 text-xl font-bold text-white">Milanesa Clásica con Papas</h2>
+                <p class="mt-2 text-sm text-zinc-300">
+                  Empanado dorado, rodajas de limón, papas fritas bien crocantes y dip de salsa roja.
+                </p>
+              </div>
+              <div class="mt-6 flex items-center justify-between gap-2 border-t border-white/10 pt-4">
+                <span class="text-lg font-black text-white">$ 13.800</span>
+              </div>
+            </div>
+          </article>
+
+          <article data-category="milanesas" class="product-card flex flex-col overflow-hidden rounded-2xl border border-white/15 bg-panel shadow-lg">
+            <div class="relative aspect-[4/3] w-full overflow-hidden bg-black/40">
+              <img src="./assets/milaDobleTodo.jpeg" alt="Milanesa doble con huevos fritos, jamón, queso y tomate" class="h-full w-full object-cover" />
+              <span class="absolute top-3 left-3 rounded-full bg-bordeaux px-3 py-1 text-[11px] font-black text-white uppercase">Con Todo</span>
+            </div>
+            <div class="flex flex-1 flex-col justify-between p-6">
+              <div>
+                <p class="text-xs font-bold tracking-widest text-lima uppercase">Milanesas</p>
+                <h2 class="mt-1 text-xl font-bold text-white">Milanesa Doble con Todo</h2>
+                <p class="mt-2 text-sm text-zinc-300">
+                  Doble milanesa cubierta de jamón, queso fundido, rodajas de tomate y huevos fritos a punto.
+                </p>
+              </div>
+              <div class="mt-6 flex items-center justify-between gap-2 border-t border-white/10 pt-4">
+                <span class="text-lg font-black text-white">$ 17.900</span>
+              </div>
+            </div>
+          </article>
+
+          <article data-category="milanesas" class="product-card flex flex-col overflow-hidden rounded-2xl border border-white/15 bg-panel shadow-lg">
+            <div class="aspect-[4/3] w-full overflow-hidden bg-black/40">
+              <img src="./assets/milaDoble.jpg" alt="Milanesa doble con huevos y ensalada" class="h-full w-full object-cover" />
+            </div>
+            <div class="flex flex-1 flex-col justify-between p-6">
+              <div>
+                <p class="text-xs font-bold tracking-widest text-lima uppercase">Milanesas</p>
+                <h2 class="mt-1 text-xl font-bold text-white">Milanesa Doble a Caballo</h2>
+                <p class="mt-2 text-sm text-zinc-300">
+                  Doble milanesa bien crocante coronada con huevos fritos condimentados y guarnición fresca.
+                </p>
+              </div>
+              <div class="mt-6 flex items-center justify-between gap-2 border-t border-white/10 pt-4">
+                <span class="text-lg font-black text-white">$ 16.500</span>
+              </div>
+            </div>
+          </article>
+
+          <article data-category="milanesas" class="product-card flex flex-col overflow-hidden rounded-2xl border border-white/15 bg-panel shadow-lg">
+            <div class="aspect-[4/3] w-full overflow-hidden bg-black/40">
+              <img src="./assets/milaConHuevos.jpg" alt="Milanesa con dos huevos fritos y guarnición" class="h-full w-full object-cover" />
+            </div>
+            <div class="flex flex-1 flex-col justify-between p-6">
+              <div>
+                <p class="text-xs font-bold tracking-widest text-lima uppercase">Milanesas</p>
+                <h2 class="mt-1 text-xl font-bold text-white">Milanesa con Huevos</h2>
+                <p class="mt-2 text-sm text-zinc-300">
+                  Dos huevos fritos con yema cremosa, toque de hierbas, limón y vegetales frescos.
+                </p>
+              </div>
+              <div class="mt-6 flex items-center justify-between gap-2 border-t border-white/10 pt-4">
+                <span class="text-lg font-black text-white">$ 14.900</span>
+              </div>
+            </div>
+          </article>
+
+          <article data-category="milanesas" class="product-card flex flex-col overflow-hidden rounded-2xl border border-white/15 bg-panel shadow-lg">
+            <div class="aspect-[4/3] w-full overflow-hidden bg-black/40">
+              <img src="./assets/milaALaSuiza.jpg" alt="Milanesa a la suiza con salsa cremosa" class="h-full w-full object-cover" />
+            </div>
+            <div class="flex flex-1 flex-col justify-between p-6">
+              <div>
+                <p class="text-xs font-bold tracking-widest text-lima uppercase">Milanesas</p>
+                <h2 class="mt-1 text-xl font-bold text-white">Milanesa a la Suiza</h2>
+                <p class="mt-2 text-sm text-zinc-300">
+                  Salsa blanca cremosa gratinada y finas hierbas sobre una milanesa dorada y jugosa.
+                </p>
+              </div>
+              <div class="mt-6 flex items-center justify-between gap-2 border-t border-white/10 pt-4">
+                <span class="text-lg font-black text-white">$ 15.600</span>
+              </div>
+            </div>
+          </article>
+
+          <article data-category="especiales" class="product-card flex flex-col overflow-hidden rounded-2xl border border-white/15 bg-panel shadow-lg">
+            <div class="aspect-[4/3] w-full overflow-hidden bg-black/40">
+              <img src="./assets/milaPollo.webp" alt="Milanesa de pollo con papas fritas" class="h-full w-full object-cover" />
+            </div>
+            <div class="flex flex-1 flex-col justify-between p-6">
+              <div>
+                <p class="text-xs font-bold tracking-widest text-lima uppercase">Pollo y Pescado</p>
+                <h2 class="mt-1 text-xl font-bold text-white">Milanesa de Pollo</h2>
+                <p class="mt-2 text-sm text-zinc-300">
+                  Suprema tierna con rebozado crocante, acompañada de papas fritas con perejil y limón.
+                </p>
+              </div>
+              <div class="mt-6 flex items-center justify-between gap-2 border-t border-white/10 pt-4">
+                <span class="text-lg font-black text-white">$ 13.500</span>
+              </div>
+            </div>
+          </article>
+
+          <article data-category="especiales" class="product-card flex flex-col overflow-hidden rounded-2xl border border-white/15 bg-panel shadow-lg">
+            <div class="aspect-[4/3] w-full overflow-hidden bg-black/40">
+              <img src="./assets/milaPesccado.jpeg" alt="Milanesa de pescado con gajo de lima" class="h-full w-full object-cover" />
+            </div>
+            <div class="flex flex-1 flex-col justify-between p-6">
+              <div>
+                <p class="text-xs font-bold tracking-widest text-lima uppercase">Pollo y Pescado</p>
+                <h2 class="mt-1 text-xl font-bold text-white">Milanesa de Pescado</h2>
+                <p class="mt-2 text-sm text-zinc-300">
+                  Filete suave y crocante servido con gajo de lima fresca y guarnición liviana.
+                </p>
+              </div>
+              <div class="mt-6 flex items-center justify-between gap-2 border-t border-white/10 pt-4">
+                <span class="text-lg font-black text-white">$ 14.000</span>
+              </div>
+            </div>
+          </article>
+
+          <article id="tortillas" data-category="tortillas" class="product-card flex flex-col overflow-hidden rounded-2xl border border-white/15 bg-panel shadow-lg">
+            <div class="aspect-[4/3] w-full overflow-hidden bg-black/40">
+              <img src="./assets/tortilladepapas.jpg" alt="Tortilla con papas" class="h-full w-full object-cover" />
+            </div>
+            <div class="flex flex-1 flex-col justify-between p-6">
+              <div>
+                <p class="text-xs font-bold tracking-widest text-lima uppercase">Tortillas</p>
+                <h2 class="mt-1 text-xl font-bold text-white">Tortilla con Papas</h2>
+                <p class="mt-2 text-sm text-zinc-300">
+                  Clásica de la casa, dorada por fuera y jugosa por dentro. Ideal para compartir.
+                </p>
+              </div>
+              <div class="mt-6 flex items-center justify-between gap-2 border-t border-white/10 pt-4">
+                <span class="text-lg font-black text-white">$ 11.800</span>
+              </div>
+            </div>
+          </article>
+
+          <article id="sandwiches" data-category="sandwiches" class="product-card flex flex-col overflow-hidden rounded-2xl border border-white/15 bg-panel shadow-lg">
+            <div class="aspect-[4/3] w-full overflow-hidden bg-black/40">
+              <img src="./assets/sandwichxxl.jpg" alt="Sándwich XXL" class="h-full w-full object-cover" />
+            </div>
+            <div class="flex flex-1 flex-col justify-between p-6">
+              <div>
+                <p class="text-xs font-bold tracking-widest text-lima uppercase">Sándwiches</p>
+                <h2 class="mt-1 text-xl font-bold text-white">Sándwich XXL</h2>
+                <p class="mt-2 text-sm text-zinc-300">
+                  Tamaño gigante para exigentes, con todo el sabor de Maconesasymas en cada mordida.
+                </p>
+              </div>
+              <div class="mt-6 flex items-center justify-between gap-2 border-t border-white/10 pt-4">
+                <span class="text-lg font-black text-white">$ 13.900</span>
+              </div>
+            </div>
+          </article>
+
+          <article data-category="sandwiches" class="product-card flex flex-col overflow-hidden rounded-2xl border border-white/15 bg-panel shadow-lg">
+            <div class="aspect-[4/3] w-full overflow-hidden bg-black/40">
+              <img src="./assets/sandwichCompleto.jpg" alt="Sándwich completo de milanesa, jamón, queso, lechuga y tomate" class="h-full w-full object-cover" />
+            </div>
+            <div class="flex flex-1 flex-col justify-between p-6">
+              <div>
+                <p class="text-xs font-bold tracking-widest text-lima uppercase">Sándwiches</p>
+                <h2 class="mt-1 text-xl font-bold text-white">Sándwich Completo</h2>
+                <p class="mt-2 text-sm text-zinc-300">
+                  Pan artesanal, milanesa, jamón, queso, lechuga y tomate frescos.
+                </p>
+              </div>
+              <div class="mt-6 flex items-center justify-between gap-2 border-t border-white/10 pt-4">
+                <span class="text-lg font-black text-white">$ 12.900</span>
+              </div>
+            </div>
+          </article>
+
+          <article data-category="sandwiches" class="product-card flex flex-col overflow-hidden rounded-2xl border border-white/15 bg-panel shadow-lg">
+            <div class="aspect-[4/3] w-full overflow-hidden bg-black/40">
+              <img src="./assets/milaConCocaCola.jpg" alt="Sándwich de milanesa con papas y Coca-Cola" class="h-full w-full object-cover" />
+            </div>
+            <div class="flex flex-1 flex-col justify-between p-6">
+              <div>
+                <p class="text-xs font-bold tracking-widest text-lima uppercase">Sándwiches</p>
+                <h2 class="mt-1 text-xl font-bold text-white">Sándwich Mila + Papas + Coca</h2>
+                <p class="mt-2 text-sm text-zinc-300">
+                  Sándwich de milanesa con jamón, queso, lechuga y tomate, papas fritas y Coca-Cola bien fría.
+                </p>
+              </div>
+              <div class="mt-6 flex items-center justify-between gap-2 border-t border-white/10 pt-4">
+                <span class="text-lg font-black text-white">$ 15.800</span>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+        <div id="empty-search-state" class="hidden rounded-2xl border border-white/10 bg-panel p-10 text-center">
+          <p class="text-lg font-bold text-white">No encontramos platos con ese filtro</p>
+          <p class="mt-1 text-sm text-zinc-400">Probá con otra palabra o limpiá los filtros activos.</p>
+          <button
+            id="reset-filters-btn"
+            type="button"
+            class="mt-4 rounded-xl bg-lima px-4 py-2 text-xs font-black text-carbon uppercase hover:bg-white"
+          >
+            Limpiar filtros
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+          <!-- FOOTER -->
+  <footer class="border-t border-white/10 bg-panel py-10 text-sm text-zinc-400">
+    <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 px-4 sm:flex-row">
+      <div class="flex flex-col items-center gap-3 text-center sm:flex-row sm:text-left">
+        <a href="index.html">
+          <img
+            src="./assets/AltaMila.png"
+            alt="Logo"
+            class="h-12 w-auto object-contain"
+          />
+        </a>
+        <p class="text-xs text-zinc-300">&copy; 2026 Desarrollado por Solange Blanc. Todos los derechos reservados.</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-5">
+        <a href="index.html" class="hover:text-lima">Inicio</a>
+        <a href="productos.html" class="hover:text-lima">Productos</a>
+        <a href="promociones.html" class="hover:text-lima">Promociones</a>
+        <a href="locales.html" class="hover:text-lima">Locales</a>
+        <a href="sobre-nosotros.html" class="hover:text-lima">Sobre nosotros</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    menuBtn?.addEventListener('click', () => {
+      const isOpen = !mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden');
+      menuBtn.setAttribute('aria-expanded', String(!isOpen));
+    });
+  </script>
+  <script src="./js/app.js" defer></script>
+</body>
+</html>
+
+
+

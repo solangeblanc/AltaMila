@@ -1,0 +1,99 @@
+header{
+    background-color: black;
+}
+main{
+    background-color:#8c4966;
+}
+
+header{
+display: flex;
+flex-direction: row;
+justify-content: space-between;
+}
+
+.nav-header{
+    color: aliceblue;
+    font-size: 13px;
+    font-weight: bolder;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    margin-top: 15px;
+    padding: 1rem;
+    letter-spacing: 0.29rem;
+}
+
+nav li{
+    display: inline-block;  
+   margin-top: 50px; 
+}
+
+nav li a{
+    text-decoration: none;
+    color: aliceblue;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+p{
+ color: chartreuse;
+}
+
+.logos-mensajeria{
+    display: flex;
+    padding: .5rem;
+    gap:1rem;
+    margin-top: 50px;
+}
+.estilo-imagen{
+    border-radius: 40%;
+}
+.banner{
+    color: aliceblue;  
+}
+.banner p, h2, h3{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.banner h2{
+    font-size: 30px;
+    font-family: 'Times New Roman', Times, serif;
+}
+.banner p{
+    font-size: 20px;
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+}
+.banner h3{
+    font-size: 20px;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+}
+.banner img{
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.principal{
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+}
+.zona-liberada{
+    color: aliceblue;
+    font-size: 50px;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+.zona-liberada img{
+    border-radius:10px ;
+    width: 1300px;
+    display: flex;
+    margin-left: 10px;  
+}
+
+h1{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.galeria{
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+}

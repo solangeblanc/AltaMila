@@ -1,0 +1,328 @@
+﻿<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Promociones | Maconesasymas</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bordeaux: '#8c4966',
+            bordeauxDark: '#5e2d43',
+            carbon: '#0d0d10',
+            panel: '#17171c',
+            lima: '#a3e635'
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="icon" type="image/png" href="./assets/AltaMila.png" />
+</head>
+<body class="bg-carbon text-zinc-100 antialiased selection:bg-lima selection:text-carbon">
+
+  <!-- HEADER -->
+  <header class="sticky top-0 z-50 border-b border-white/10 bg-carbon/95 backdrop-blur">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3">
+      <a href="index.html" class="flex items-center gap-3 shrink-0">
+        <img
+          src="./assets/AltaMila.png"
+          alt="Logo Maconesasymas"
+          class="h-16 w-auto object-contain sm:h-20"
+        />
+      </a>
+
+      <nav aria-label="Navegación principal" class="hidden lg:block">
+        <ul class="flex items-center gap-6 text-xs font-bold tracking-[0.2em] uppercase">
+          <li><a href="index.html" class="py-2 text-zinc-200 transition hover:text-lima">Inicio</a></li>
+          <li><a href="productos.html" class="py-2 text-zinc-200 transition hover:text-lima">Productos</a></li>
+          <li><a href="promociones.html" class="rounded bg-bordeaux px-3 py-2 text-white transition hover:bg-bordeauxDark">Promociones</a></li>
+          <li><a href="locales.html" class="py-2 text-zinc-200 transition hover:text-lima">Locales</a></li>
+          <li><a href="sobre-nosotros.html" class="py-2 text-zinc-200 transition hover:text-lima">Sobre nosotros</a></li>
+        </ul>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <div class="hidden sm:flex items-center gap-2">
+          <a href="locales.html#delivery" title="Pedir por PedidosYa" class="overflow-hidden rounded-xl border border-white/15 bg-white p-1 transition hover:scale-105">
+            <img src="./assets/pedidosya-imagen.png" alt="PedidosYa" class="h-9 w-20 object-contain" />
+          </a>
+          <a href="locales.html#delivery" title="Pedir por Rappi" class="overflow-hidden rounded-xl border border-white/15 bg-white p-1 transition hover:scale-105">
+            <img src="./assets/logorapi-imagen.jpeg" alt="Rappi" class="h-9 w-20 object-cover" />
+          </a>
+        </div>
+
+        <button
+          id="menu-btn"
+          type="button"
+          aria-label="Abrir menú"
+          aria-expanded="false"
+          class="inline-flex items-center justify-center rounded-lg border border-white/15 bg-panel p-2.5 text-zinc-100 hover:border-lima hover:text-lima lg:hidden"
+        >
+          <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden border-t border-white/10 bg-panel px-4 py-4 lg:hidden">
+      <ul class="flex flex-col gap-3 text-sm font-semibold tracking-wider uppercase">
+        <li><a href="index.html" class="block rounded-lg px-3 py-2 hover:bg-white/5 hover:text-lima">Inicio</a></li>
+        <li><a href="productos.html" class="block rounded-lg px-3 py-2 hover:bg-white/5 hover:text-lima">Productos</a></li>
+        <li><a href="promociones.html" class="block rounded-lg bg-bordeaux px-3 py-2 text-white">Promociones</a></li>
+        <li><a href="locales.html" class="block rounded-lg px-3 py-2 hover:bg-white/5 hover:text-lima">Locales</a></li>
+        <li><a href="sobre-nosotros.html" class="block rounded-lg px-3 py-2 hover:bg-white/5 hover:text-lima">Sobre nosotros</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <!-- ENCABEZADO -->
+    <section class="border-b border-white/10 bg-gradient-to-b from-bordeaux via-bordeauxDark to-carbon py-12">
+      <div class="mx-auto max-w-7xl px-4">
+        <span class="inline-block rounded-full bg-lima px-3 py-1 text-xs font-black tracking-widest text-carbon uppercase">
+          Combos y Beneficios
+        </span>
+        <h1 class="mt-3 text-3xl font-black tracking-tight text-white sm:text-5xl">
+          Promociones de Zona Liberada
+        </h1>
+        <p class="mt-3 max-w-2xl text-sm text-zinc-200 sm:text-base">
+          Combos con bebida, promos para compartir y opciones XXL para todos los días.
+        </p>
+      </div>
+    </section>
+
+    <!-- COMBOS -->
+    <section class="py-12">
+      <div class="mx-auto max-w-7xl px-4">
+        <h2 class="mb-6 text-2xl font-black tracking-wide text-white uppercase">Combos y promos</h2>
+
+        <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <article class="flex flex-col overflow-hidden rounded-2xl border border-lima/40 bg-panel shadow-xl">
+            <div class="relative aspect-[4/3] w-full overflow-hidden bg-black/40">
+              <img src="./assets/milaConCocaCola.jpg" alt="Combo Sándwich + Papas + Coca-Cola" class="h-full w-full object-cover" />
+              <span class="absolute top-3 left-3 rounded-full bg-lima px-3 py-1 text-xs font-black text-carbon uppercase">Con Coca-Cola</span>
+            </div>
+            <div class="flex flex-1 flex-col justify-between p-6">
+              <div>
+                <p class="text-xs font-bold tracking-widest text-lima uppercase">Todos los días</p>
+                <h3 class="mt-1 text-2xl font-bold text-white">Combo Sándwich + Papas + Coca</h3>
+                <p class="mt-2 text-sm text-zinc-300">
+                  Sándwich de milanesa completo + porción de papas fritas + Coca-Cola bien fría.
+                </p>
+              </div>
+              <div class="mt-6 flex items-end justify-between gap-2 border-t border-white/10 pt-4">
+                <div>
+                  <span class="block text-xs text-zinc-400 line-through">$ 18.900</span>
+                  <span class="text-2xl font-black text-lima">$ 15.800</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="flex flex-col overflow-hidden rounded-2xl border border-white/15 bg-panel shadow-xl">
+            <div class="relative aspect-[4/3] w-full overflow-hidden bg-black/40">
+              <img src="./assets/milaDobleTodo.jpeg" alt="Promo Doble con Todo para Compartir" class="h-full w-full object-cover" />
+              <span class="absolute top-3 left-3 rounded-full bg-bordeaux px-3 py-1 text-xs font-black text-white uppercase">20% OFF</span>
+            </div>
+            <div class="flex flex-1 flex-col justify-between p-6">
+              <div>
+                <p class="text-xs font-bold tracking-widest text-lima uppercase">Jueves a Domingo</p>
+                <h3 class="mt-1 text-2xl font-bold text-white">Doble con Todo + Papas XL</h3>
+                <p class="mt-2 text-sm text-zinc-300">
+                  Milanesa doble con jamón, queso, tomate y huevos fritos acompañada de papas XL.
+                </p>
+              </div>
+              <div class="mt-6 flex items-end justify-between gap-2 border-t border-white/10 pt-4">
+                <div>
+                  <span class="block text-xs text-zinc-400 line-through">$ 24.500</span>
+                  <span class="text-2xl font-black text-lima">$ 19.600</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="flex flex-col overflow-hidden rounded-2xl border border-white/15 bg-panel shadow-xl">
+            <div class="relative aspect-[4/3] w-full overflow-hidden bg-black/40">
+              <img src="./assets/milaPollo.webp" alt="Combo Pollo Crocante" class="h-full w-full object-cover" />
+              <span class="absolute top-3 left-3 rounded-full bg-lima px-3 py-1 text-xs font-black text-carbon uppercase">Mediodía</span>
+            </div>
+            <div class="flex flex-1 flex-col justify-between p-6">
+              <div>
+                <p class="text-xs font-bold tracking-widest text-lima uppercase">Lunes a Viernes</p>
+                <h3 class="mt-1 text-2xl font-bold text-white">Combo Mila de Pollo + Papas</h3>
+                <p class="mt-2 text-sm text-zinc-300">
+                  Suprema crocante con papas bastón, limón y aderezo de la casa.
+                </p>
+              </div>
+              <div class="mt-6 flex items-end justify-between gap-2 border-t border-white/10 pt-4">
+                <div>
+                  <span class="block text-xs text-zinc-400 line-through">$ 16.000</span>
+                  <span class="text-2xl font-black text-lima">$ 13.500</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="flex flex-col overflow-hidden rounded-2xl border border-white/15 bg-panel shadow-xl">
+            <div class="relative aspect-[4/3] w-full overflow-hidden bg-black/40">
+              <img src="./assets/sandwichCompleto.jpg" alt="Duo Sándwiches Completos" class="h-full w-full object-cover" />
+              <span class="absolute top-3 left-3 rounded-full bg-bordeaux px-3 py-1 text-xs font-black text-white uppercase">Dúo</span>
+            </div>
+            <div class="flex flex-1 flex-col justify-between p-6">
+              <div>
+                <p class="text-xs font-bold tracking-widest text-lima uppercase">Para dos</p>
+                <h3 class="mt-1 text-2xl font-bold text-white">Dúo Sándwiches Completos</h3>
+                <p class="mt-2 text-sm text-zinc-300">
+                  2 Sándwiches completos con milanesa, jamón, queso, lechuga y tomate.
+                </p>
+              </div>
+              <div class="mt-6 flex items-end justify-between gap-2 border-t border-white/10 pt-4">
+                <div>
+                  <span class="block text-xs text-zinc-400 line-through">$ 25.800</span>
+                  <span class="text-2xl font-black text-lima">$ 21.500</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="flex flex-col overflow-hidden rounded-2xl border border-white/15 bg-panel shadow-xl">
+            <div class="relative aspect-[4/3] w-full overflow-hidden bg-black/40">
+              <img src="./assets/tortilladepapas.jpg" alt="Noche de Tortilla" class="h-full w-full object-cover" />
+              <span class="absolute top-3 left-3 rounded-full bg-lima px-3 py-1 text-xs font-black text-carbon uppercase">Clásica</span>
+            </div>
+            <div class="flex flex-1 flex-col justify-between p-6">
+              <div>
+                <p class="text-xs font-bold tracking-widest text-lima uppercase">Todos los días</p>
+                <h3 class="mt-1 text-2xl font-bold text-white">Tortilla con Papas + Extra</h3>
+                <p class="mt-2 text-sm text-zinc-300">
+                  Tortilla con papas recién hecha para compartir en la mesa o en casa.
+                </p>
+              </div>
+              <div class="mt-6 flex items-end justify-between gap-2 border-t border-white/10 pt-4">
+                <div>
+                  <span class="block text-xs text-zinc-400 line-through">$ 14.500</span>
+                  <span class="text-2xl font-black text-lima">$ 11.800</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="flex flex-col overflow-hidden rounded-2xl border border-white/15 bg-panel shadow-xl">
+            <div class="relative aspect-[4/3] w-full overflow-hidden bg-black/40">
+              <img src="./assets/milaconchedar.jpg" alt="Combo Cheddar XL" class="h-full w-full object-cover" />
+              <span class="absolute top-3 left-3 rounded-full bg-lima px-3 py-1 text-xs font-black text-carbon uppercase">Top Ventas</span>
+            </div>
+            <div class="flex flex-1 flex-col justify-between p-6">
+              <div>
+                <p class="text-xs font-bold tracking-widest text-lima uppercase">Martes a Jueves</p>
+                <h3 class="mt-1 text-2xl font-bold text-white">Combo Cheddar XL</h3>
+                <p class="mt-2 text-sm text-zinc-300">
+                  Milanesa con cheddar bien fundido + porción de papas fritas.
+                </p>
+              </div>
+              <div class="mt-6 flex items-end justify-between gap-2 border-t border-white/10 pt-4">
+                <div>
+                  <span class="block text-xs text-zinc-400 line-through">$ 18.000</span>
+                  <span class="text-2xl font-black text-lima">$ 14.500</span>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CUPONES COPIABLES -->
+    <section class="border-t border-white/10 bg-bordeaux/25 py-14">
+      <div class="mx-auto max-w-7xl px-4">
+        <div class="mb-8">
+          <p class="text-xs font-bold tracking-[0.2em] text-lima uppercase">Descuentos directos</p>
+          <h2 class="mt-1 text-2xl font-black text-white sm:text-3xl">Copiá tu cupón para pedir</h2>
+        </div>
+
+        <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+          <div class="flex flex-col justify-between gap-4 rounded-2xl border border-dashed border-lima/60 bg-panel p-6 sm:flex-row sm:items-center">
+            <div>
+              <span class="text-xs font-bold tracking-widest text-lima uppercase">Primera compra</span>
+              <h3 class="mt-1 text-xl font-bold text-white">15% OFF retirando por el local</h3>
+              <p class="mt-1 text-sm text-zinc-300">Mencionalo al retirar tu pedido.</p>
+            </div>
+            <button type="button" data-coupon="CONEJO15" class="copy-coupon shrink-0 rounded-xl bg-lima px-4 py-3 text-xs font-black tracking-widest text-carbon uppercase transition hover:bg-white">
+              Copiar: CONEJO15
+            </button>
+          </div>
+
+          <div class="flex flex-col justify-between gap-4 rounded-2xl border border-dashed border-lima/60 bg-panel p-6 sm:flex-row sm:items-center">
+            <div>
+              <span class="text-xs font-bold tracking-widest text-lima uppercase">Noche de amigos</span>
+              <h3 class="mt-1 text-xl font-bold text-white">Papas con cheddar gratis</h3>
+              <p class="mt-1 text-sm text-zinc-300">En pedidos superiores a $ 28.000 los fines de semana.</p>
+            </div>
+            <button type="button" data-coupon="ZONALIBERADA" class="copy-coupon shrink-0 rounded-xl bg-lima px-4 py-3 text-xs font-black tracking-widest text-carbon uppercase transition hover:bg-white">
+              Copiar: ZONALIBERADA
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+          <!-- FOOTER -->
+  <footer class="border-t border-white/10 bg-panel py-10 text-sm text-zinc-400">
+    <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 px-4 sm:flex-row">
+      <div class="flex flex-col items-center gap-3 text-center sm:flex-row sm:text-left">
+        <a href="index.html">
+          <img
+            src="./assets/AltaMila.png"
+            alt="Logo"
+            class="h-12 w-auto object-contain"
+          />
+        </a>
+        <p class="text-xs text-zinc-300">&copy; 2026 Desarrollado por Solange Blanc. Todos los derechos reservados.</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-5">
+        <a href="index.html" class="hover:text-lima">Inicio</a>
+        <a href="productos.html" class="hover:text-lima">Productos</a>
+        <a href="promociones.html" class="hover:text-lima">Promociones</a>
+        <a href="locales.html" class="hover:text-lima">Locales</a>
+        <a href="sobre-nosotros.html" class="hover:text-lima">Sobre nosotros</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    menuBtn?.addEventListener('click', () => {
+      const isOpen = !mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden');
+      menuBtn.setAttribute('aria-expanded', String(!isOpen));
+    });
+
+    document.querySelectorAll('.copy-coupon').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const code = btn.dataset.coupon;
+        const originalText = btn.textContent;
+        try {
+          await navigator.clipboard.writeText(code);
+          btn.textContent = '¡Copiado: ' + code + '!';
+        } catch {
+          btn.textContent = 'Código: ' + code;
+        }
+        setTimeout(() => {
+          btn.textContent = originalText;
+        }, 2200);
+      });
+    });
+  </script>
+  <script src="./js/app.js" defer></script>
+</body>
+</html>
+
+
+

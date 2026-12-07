@@ -1,0 +1,348 @@
+﻿<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AltaMila | Milanesas, Tortillas y Sándwiches XXL</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bordeaux: '#8c4966',
+            bordeauxDark: '#5e2d43',
+            carbon: '#0d0d10',
+            panel: '#17171c',
+            lima: '#a3e635'
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="icon" type="image/png" href="./assets/AltaMila.png" />
+</head>
+<body class="bg-carbon text-zinc-100 antialiased selection:bg-lima selection:text-carbon">
+
+  <!-- HEADER -->
+  <header class="sticky top-0 z-50 border-b border-white/10 bg-carbon/95 backdrop-blur">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3">
+      <a href="index.html" class="flex items-center gap-3 shrink-0">
+        <img
+          src="./assets/AltaMila.png"
+          alt="Logo Maconesasymas"
+          class="h-16 w-auto object-contain sm:h-20"
+        />
+      </a>
+
+      <nav aria-label="Navegación principal" class="hidden lg:block">
+        <ul class="flex items-center gap-6 text-xs font-bold tracking-[0.2em] uppercase">
+          <li><a href="index.html" class="rounded bg-bordeaux px-3 py-2 text-white transition hover:bg-bordeauxDark">Inicio</a></li>
+          <li><a href="productos.html" class="py-2 text-zinc-200 transition hover:text-lima">Productos</a></li>
+          <li><a href="promociones.html" class="py-2 text-zinc-200 transition hover:text-lima">Promociones</a></li>
+          <li><a href="locales.html" class="py-2 text-zinc-200 transition hover:text-lima">Locales</a></li>
+          <li><a href="sobre-nosotros.html" class="py-2 text-zinc-200 transition hover:text-lima">Sobre nosotros</a></li>
+        </ul>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <div class="hidden sm:flex items-center gap-2">
+          <a href="locales.html#delivery" title="Pedir por PedidosYa" class="overflow-hidden rounded-xl border border-white/15 bg-white p-1 transition hover:scale-105">
+            <img src="./assets/pedidosya-imagen.png" alt="PedidosYa" class="h-9 w-20 object-contain" />
+          </a>
+          <a href="locales.html#delivery" title="Pedir por Rappi" class="overflow-hidden rounded-xl border border-white/15 bg-white p-1 transition hover:scale-105">
+            <img src="./assets/logorapi-imagen.jpeg" alt="Rappi" class="h-9 w-20 object-cover" />
+          </a>
+        </div>
+
+        <button
+          id="menu-btn"
+          type="button"
+          aria-label="Abrir menú"
+          aria-expanded="false"
+          class="inline-flex items-center justify-center rounded-lg border border-white/15 bg-panel p-2.5 text-zinc-100 hover:border-lima hover:text-lima lg:hidden"
+        >
+          <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden border-t border-white/10 bg-panel px-4 py-4 lg:hidden">
+      <ul class="flex flex-col gap-3 text-sm font-semibold tracking-wider uppercase">
+        <li><a href="index.html" class="block rounded-lg bg-bordeaux px-3 py-2 text-white">Inicio</a></li>
+        <li><a href="productos.html" class="block rounded-lg px-3 py-2 hover:bg-white/5 hover:text-lima">Productos</a></li>
+        <li><a href="promociones.html" class="block rounded-lg px-3 py-2 hover:bg-white/5 hover:text-lima">Promociones</a></li>
+        <li><a href="locales.html" class="block rounded-lg px-3 py-2 hover:bg-white/5 hover:text-lima">Locales</a></li>
+        <li><a href="sobre-nosotros.html" class="block rounded-lg px-3 py-2 hover:bg-white/5 hover:text-lima">Sobre nosotros</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO / NUEVOS INGRESOS -->
+    <section class="bg-gradient-to-b from-bordeaux via-bordeauxDark to-carbon py-12 sm:py-16">
+      <div class="mx-auto max-w-7xl px-4">
+        <div class="mb-10 flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
+          <div>
+            <span class="inline-block rounded-full bg-lima px-3 py-1 text-xs font-black tracking-widest text-carbon uppercase">
+              Recién salido de la cocina
+            </span>
+            <h1 class="mt-3 text-3xl font-black tracking-tight text-white sm:text-5xl">
+              Clásicos abundantes, sin vueltas.
+            </h1>
+          </div>
+          <a
+            href="productos.html"
+            class="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-bold text-carbon transition hover:bg-lima"
+          >
+            Ver toda la carta →
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
+          <article class="group flex flex-col overflow-hidden rounded-2xl border border-white/15 bg-panel shadow-xl transition hover:-translate-y-1 hover:border-lima/60">
+            <div class="aspect-[4/3] w-full overflow-hidden bg-black/40">
+              <img
+                src="./assets/milaconchedar.jpg"
+                alt="Milanesa con cheddar"
+                class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+              />
+            </div>
+            <div class="flex flex-1 flex-col justify-between p-6">
+              <div>
+                <span class="text-xs font-extrabold tracking-widest text-lima uppercase">¡Nueva!</span>
+                <h2 class="mt-1 text-2xl font-bold text-white">Milanesa con cheddar</h2>
+                <p class="mt-2 text-sm leading-relaxed text-zinc-300">
+                  Nuevos sabores para tu paladar. Crocante por fuera, tierna por dentro y bien cargada.
+                </p>
+              </div>
+              <a href="productos.html#milanesas" class="mt-5 inline-block text-sm font-bold text-lima underline-offset-4 hover:underline">
+                Ver detalles →
+              </a>
+            </div>
+          </article>
+
+          <article class="group flex flex-col overflow-hidden rounded-2xl border border-white/15 bg-panel shadow-xl transition hover:-translate-y-1 hover:border-lima/60">
+            <div class="aspect-[4/3] w-full overflow-hidden bg-black/40">
+              <img
+                src="./assets/tortilladepapas.jpg"
+                alt="Tortilla con papas"
+                class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+              />
+            </div>
+            <div class="flex flex-1 flex-col justify-between p-6">
+              <div>
+                <span class="text-xs font-extrabold tracking-widest text-lima uppercase">¡Nueva!</span>
+                <h2 class="mt-1 text-2xl font-bold text-white">Tortilla con papas</h2>
+                <p class="mt-2 text-sm leading-relaxed text-zinc-300">
+                  Si la probás, la volvés a pedir. Dorada, jugosa y hecha al momento para compartir.
+                </p>
+              </div>
+              <a href="productos.html#tortillas" class="mt-5 inline-block text-sm font-bold text-lima underline-offset-4 hover:underline">
+                Ver detalles →
+              </a>
+            </div>
+          </article>
+
+          <article class="group flex flex-col overflow-hidden rounded-2xl border border-white/15 bg-panel shadow-xl transition hover:-translate-y-1 hover:border-lima/60">
+            <div class="aspect-[4/3] w-full overflow-hidden bg-black/40">
+              <img
+                src="./assets/sandwichxxl.jpg"
+                alt="Sándwich XXL"
+                class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+              />
+            </div>
+            <div class="flex flex-1 flex-col justify-between p-6">
+              <div>
+                <span class="text-xs font-extrabold tracking-widest text-lima uppercase">¡Nuevo!</span>
+                <h2 class="mt-1 text-2xl font-bold text-white">Sándwich XXL</h2>
+                <p class="mt-2 text-sm leading-relaxed text-zinc-300">
+                  Un tamaño para exigentes. Pensado para quienes vienen con hambre real.
+                </p>
+              </div>
+              <a href="productos.html#sandwiches" class="mt-5 inline-block text-sm font-bold text-lima underline-offset-4 hover:underline">
+                Ver detalles →
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ESPECIALIDADES DE LA CASA -->
+    <section class="border-t border-white/10 bg-carbon py-14">
+      <div class="mx-auto max-w-7xl px-4">
+        <div class="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div>
+            <p class="text-xs font-bold tracking-[0.2em] text-lima uppercase">Variedad para todos los gustos</p>
+            <h2 class="mt-1 text-3xl font-black text-white">Especialidades de la casa</h2>
+          </div>
+          <a href="promociones.html" class="text-xs font-black tracking-wider text-lima uppercase hover:underline">
+            Ver promos y combos →
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <article class="overflow-hidden rounded-2xl border border-white/10 bg-panel">
+            <div class="aspect-[4/3] overflow-hidden bg-black/40">
+              <img src="./assets/milaDobleTodo.jpeg" alt="Milanesa doble a caballo con todo" class="h-full w-full object-cover" />
+            </div>
+            <div class="p-5">
+              <span class="text-[11px] font-black tracking-widest text-lima uppercase">Bomba XL</span>
+              <h3 class="mt-1 text-lg font-bold text-white">Doble con Todo</h3>
+              <p class="mt-1 text-xs text-zinc-300">Doble capa, jamón, queso, tomate y huevos fritos bien dorados.</p>
+            </div>
+          </article>
+
+          <article class="overflow-hidden rounded-2xl border border-white/10 bg-panel">
+            <div class="aspect-[4/3] overflow-hidden bg-black/40">
+              <img src="./assets/milaPollo.webp" alt="Milanesa de pollo con papas fritas" class="h-full w-full object-cover" />
+            </div>
+            <div class="p-5">
+              <span class="text-[11px] font-black tracking-widest text-lima uppercase">Clásica</span>
+              <h3 class="mt-1 text-lg font-bold text-white">Mila de Pollo & Papas</h3>
+              <p class="mt-1 text-xs text-zinc-300">Suprema crocante con papas bastón, limón y perejil fresco.</p>
+            </div>
+          </article>
+
+          <article class="overflow-hidden rounded-2xl border border-white/10 bg-panel">
+            <div class="aspect-[4/3] overflow-hidden bg-black/40">
+              <img src="./assets/milaPesccado.jpeg" alt="Milanesa de pescado con lima" class="h-full w-full object-cover" />
+            </div>
+            <div class="p-5">
+              <span class="text-[11px] font-black tracking-widest text-lima uppercase">Distinta</span>
+              <h3 class="mt-1 text-lg font-bold text-white">Mila de Pescado</h3>
+              <p class="mt-1 text-xs text-zinc-300">Filete rebozado bien liviano y crocante, ideal con un toque de lima.</p>
+            </div>
+          </article>
+
+          <article class="overflow-hidden rounded-2xl border border-white/10 bg-panel">
+            <div class="aspect-[4/3] overflow-hidden bg-black/40">
+              <img src="./assets/sandwichCompleto.jpg" alt="Sándwich completo con milanesa" class="h-full w-full object-cover" />
+            </div>
+            <div class="p-5">
+              <span class="text-[11px] font-black tracking-widest text-lima uppercase">Al pan</span>
+              <h3 class="mt-1 text-lg font-bold text-white">Sándwich Completo</h3>
+              <p class="mt-1 text-xs text-zinc-300">Pan crujiente, milanesa, jamón, queso, lechuga y tomate.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ZONA LIBERADA -->
+    <section class="border-y border-white/10 bg-bordeaux py-14">
+      <div class="mx-auto max-w-7xl px-4">
+        <div class="mb-8 text-center">
+          <p class="text-xs font-bold tracking-[0.25em] text-lima uppercase">Espíritu Maconesasymas</p>
+          <h2 class="mt-2 text-4xl font-black tracking-tight text-white sm:text-6xl">
+            ZONA LIBERADA
+          </h2>
+        </div>
+
+        <div class="overflow-hidden rounded-2xl border border-white/15 shadow-2xl">
+          <img
+            src="./assets/BANNER-v2-1536x754.jpg"
+            alt="Banner Zona Liberada Maconesasymas"
+            class="h-auto w-full object-cover"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- MANIFIESTO / GALERÍA -->
+    <section class="bg-carbon py-16">
+      <div class="mx-auto max-w-7xl px-4">
+        <div class="grid grid-cols-1 gap-8 lg:grid-cols-3">
+          <article class="flex flex-col justify-between rounded-2xl border border-white/10 bg-panel p-6">
+            <div>
+              <h2 class="text-2xl font-black tracking-wide text-white uppercase">Permitidos</h2>
+              <p class="mt-4 text-sm leading-relaxed text-lima">
+                Dejá tus culpas afuera. Sentate tranqui. Desabrochate el cinturón. Soltá la lengua. Hablá fuerte y comé despacio. Tomalo con calma. Disfrutá. Compartí. Brindá. No te preocupes, cuando salgas, tus culpas van a estar justo donde las dejaste.
+              </p>
+            </div>
+            <div class="mt-6 aspect-[2/3] w-full overflow-hidden rounded-xl bg-black/40">
+              <img
+                src="./assets/Asset-15-1.jpg"
+                alt="Copa y disfrute en Maconesasymas"
+                class="h-full w-full object-cover"
+              />
+            </div>
+          </article>
+
+          <article class="flex flex-col justify-between rounded-2xl border border-white/10 bg-panel p-6">
+            <div>
+              <h2 class="text-2xl font-black tracking-wide text-white uppercase">Seguí al Conejo Blanco</h2>
+              <p class="mt-4 text-sm leading-relaxed text-lima">
+                Si seguís en la búsqueda, si sos de los que no se conforma, no se amolda, no se acostumbra. Si sos de los que le gusta las cosas a su manera, si no te da miedo el cambio, pero si la rutina, entonces seguí al Conejo Blanco. Todos tenemos uno. Buscalo. Encontralo. Seguilo.
+              </p>
+            </div>
+            <div class="mt-6 aspect-[2/3] w-full overflow-hidden rounded-xl bg-black/40">
+              <img
+                src="./assets/BUSCA-EL-CONEJO-BLANCO.png"
+                alt="Seguí al Conejo Blanco"
+                class="h-full w-full object-cover"
+              />
+            </div>
+          </article>
+
+          <article class="flex flex-col justify-between rounded-2xl border border-white/10 bg-panel p-6">
+            <div>
+              <h2 class="text-2xl font-black tracking-wide text-white uppercase">Mantenelo Simple</h2>
+              <p class="mt-4 text-sm leading-relaxed text-lima">
+                El mundo enloqueció y lo que ya era complicado, se complicó más. El 2020 nos enseñó que las cosas siempre se pueden enroscar un poco más. No la compliques, mantenelo simple, pero caminando firme, dejando huella y haciendo ruido, mucho ruido.
+              </p>
+            </div>
+            <div class="mt-6 aspect-[2/3] w-full overflow-hidden rounded-xl bg-black/40">
+              <img
+                src="./assets/zona-libre-de-culpas.png"
+                alt="Mantenelo simple - zona libre de culpas"
+                class="h-full w-full object-cover"
+              />
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+          <!-- FOOTER -->
+  <footer class="border-t border-white/10 bg-panel py-10 text-sm text-zinc-400">
+    <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 px-4 sm:flex-row">
+      <div class="flex flex-col items-center gap-3 text-center sm:flex-row sm:text-left">
+        <a href="index.html">
+          <img
+            src="./assets/AltaMila.png"
+            alt="Logo"
+            class="h-12 w-auto object-contain"
+          />
+        </a>
+        <p class="text-xs text-zinc-300">&copy; 2026 Desarrollado por Solange Blanc. Todos los derechos reservados.</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-5">
+        <a href="index.html" class="hover:text-lima">Inicio</a>
+        <a href="productos.html" class="hover:text-lima">Productos</a>
+        <a href="promociones.html" class="hover:text-lima">Promociones</a>
+        <a href="locales.html" class="hover:text-lima">Locales</a>
+        <a href="sobre-nosotros.html" class="hover:text-lima">Sobre nosotros</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    menuBtn?.addEventListener('click', () => {
+      const isOpen = !mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden');
+      menuBtn.setAttribute('aria-expanded', String(!isOpen));
+    });
+  </script>
+  <script src="./js/app.js" defer></script>
+</body>
+</html>
+
+
+
